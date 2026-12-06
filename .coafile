@@ -1,0 +1,29 @@
+[all]
+files = *.py
+max_line_length = 80
+use_spaces = True
+
+[all.python]
+bears = SpaceConsistencyBear, QuotesBear
+language = python
+default_actions = *: ApplyPatchAction
+preferred_quotation = "
+
+[all.flakes]
+default_action: *: ShowPatchAction
+bears = PyUnusedCodeBear
+language = Python
+
+[all.autopep8]
+bears = PEP8Bear, PycodestyleBear
+default_actions = PEP8Bear: ApplyPatchAction
+
+[all.linelength]
+bears = LineLengthBear
+ignore_length_regex = ^.*https?://
+
+
+[all.TODOS]
+enabled = False
+bears = KeywordBear
+language = python3
